@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "markitdown": {
+      "command": "/home/schecter/miniconda3/bin/markitdown-mcp",
+      "args": [],
+      "type": "stdio"
+    }
+  }
+}

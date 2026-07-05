@@ -12,7 +12,7 @@ Targeting backend, platform, or infrastructure roles with a deep-tech or AI flav
 ## Experience
 
 ### Software Engineer — Wayfair | Merch Tools, Catalog Experience
-Bengaluru, India | Aug 2025 -- Present
+Bengaluru, India | Jul 2025 -- Present
 
 - Own the core supplier catalog platform, powering product data — names, media, descriptions, attributes — surfaced to millions of Wayfair customers.
 - Designed a plug-and-play ingestion pipeline underpinning Wayfair's company-wide Generic Import-Export Platform, onboarding 4--5 teams across 4 production workflows (10,000--20,000 rows/run) with zero core rework, eliminating duplicated bulk-processing builds organisation-wide.

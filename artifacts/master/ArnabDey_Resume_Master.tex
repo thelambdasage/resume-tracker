@@ -32,8 +32,8 @@
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.5in}
 
 \urlstyle{same}
 \raggedbottom
@@ -52,7 +52,7 @@
 % Custom commands
 
 \newcommand{\resumeItem}[1]{
-  \item\small{#1 \vspace{-2pt}}
+  \item\small{#1\vspace{-2pt}}
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -96,8 +96,6 @@
   Targeting backend, platform, or infrastructure roles with a deep-tech or AI flavor
   at high-growth, technically ambitious companies.
 }
-
-\vspace{4pt}
 
 %----------EXPERIENCE----------
 \section{Experience}
@@ -175,12 +173,31 @@
           client-facing demonstrations.
         }
 
-        \resumeItem{
-          Extension accelerated client acquisition for the sales team and integrated
-          seamlessly with PuzzleMe's existing design language for a consistent,
-          professional end-user experience.
-        }
 
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PERSONAL PROJECTS----------
+\section{Personal Projects}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Vantage $|$ Algorithmic Trading Bot}{Jun 2026 -- Present}
+      {Python, Postgres/Supabase, Docker, AWS}{Personal project}
+      \resumeItemListStart
+        \resumeItem{
+          Telegram-signal-driven trading bot for NSE equities via Zerodha Kite (Python, async Postgres, Docker): pluggable broker layer (live, paper, simulated), trailing stop-loss strategies, forced flat-exit scheduler, and Telegram kill switch; deployed on \textbf{AWS EC2} with \textbf{SSM} releases and \textbf{Secrets Manager}.
+        }
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Meridian $|$ Market Intelligence}{Aug 2026 -- Present}
+      {Python, FastAPI, Postgres, LLM scoring, AWS}{Personal project}
+      \resumeItemListStart
+        \resumeItem{
+          Market-intelligence layer for US and India equities: screens broad index universes daily, scores conviction with a deterministic-plus-\textbf{LLM} pipeline, serves Excel exports via \textbf{FastAPI}, and feeds Vantage through an advisory handoff contract; ships to \textbf{EC2} via \textbf{SSM}.
+        }
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -191,9 +208,8 @@
     \small{\item{
       \textbf{Languages:} Java, JavaScript, Python \\[2pt]
       \textbf{Frameworks \& Technologies:} Spring Boot, FastAPI, PyTorch, Docker,
-        Kubernetes \\[2pt]
-      \textbf{Databases \& Storage:} PostgreSQL, Firestore, pgvector \\[2pt]
-      \textbf{APIs \& Protocols:} REST, GraphQL \\[2pt]
+        Kubernetes, AWS (EC2, SSM) \\[2pt]
+      \textbf{Databases \& APIs:} PostgreSQL, Firestore, pgvector, REST, GraphQL \\[2pt]
       \textbf{Tools \& Platforms:} Git, Linux, Chrome Extensions
     }}
  \end{itemize}

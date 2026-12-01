@@ -30,14 +30,24 @@ Bengaluru, India | Jan 2025 -- Jun 2025
 Bengaluru, India | May 2024 -- Aug 2024
 
 - Built a Chrome extension for the PuzzleMe platform that reduced internal business team setup time from 5--8 minutes to under 10 seconds — a 90%+ workflow efficiency improvement — enabling significantly faster client-facing demonstrations.
-- Extension accelerated client acquisition for the sales team and integrated seamlessly with PuzzleMe's existing design language for a consistent, professional end-user experience.
+
+## Personal Projects
+
+### Vantage | Algorithmic Trading Bot
+Python, Postgres/Supabase, Docker, AWS | Jun 2026 -- Present
+
+- Telegram-signal-driven trading bot for NSE equities via Zerodha Kite (Python, async Postgres, Docker): pluggable broker layer (live, paper, simulated), trailing stop-loss strategies, forced flat-exit scheduler, and Telegram kill switch; deployed on **AWS EC2** with **SSM** releases and **Secrets Manager**.
+
+### Meridian | Market Intelligence
+Python, FastAPI, Postgres, LLM scoring, AWS | Aug 2026 -- Present
+
+- Market-intelligence layer for US and India equities: screens broad index universes daily, scores conviction with a deterministic-plus-**LLM** pipeline, serves Excel exports via **FastAPI**, and feeds Vantage through an advisory handoff contract; ships to **EC2** via **SSM**.
 
 ## Technical Skills
 
 - **Languages:** Java, JavaScript, Python
-- **Frameworks & Technologies:** Spring Boot, FastAPI, PyTorch, Docker, Kubernetes
-- **Databases & Storage:** PostgreSQL, Firestore, pgvector
-- **APIs & Protocols:** REST, GraphQL
+- **Frameworks & Technologies:** Spring Boot, FastAPI, PyTorch, Docker, Kubernetes, AWS (EC2, SSM)
+- **Databases & APIs:** PostgreSQL, Firestore, pgvector, REST, GraphQL
 - **Tools & Platforms:** Git, Linux, Chrome Extensions
 
 ## Education

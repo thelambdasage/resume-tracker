@@ -4,19 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is a personal resume-tracking workspace for Arnab Dey, not a software project. It has no build system, package manager, or test suite. The only content currently checked in is:
+This is a personal resume-tracking workspace for Arnab Dey, not a software project. It has no build system, package manager, or test suite.
+It is the single source of truth for Arnab's resumes; `~/Documents/Personal/industry/SDE Roles/` is a read-only archive.
 
-- `artifacts/ArnabDey_Resume.tex` - a single-page ATS-optimized LaTeX resume, using a classic "Jake's Resume" style template (`\resumeItem`, `\resumeSubheading`, `\resumeSubHeadingListStart/End` custom commands).
+- `artifacts/master/ArnabDey_Resume_Master.md` - the fact library: every true bullet, metric and skill. Longer than one page on purpose. Edit facts here first.
+- `artifacts/master/ArnabDey_Resume_Master.tex` / `.pdf` - the one-page general resume built from the library, using a "Jake's Resume" style template (`\resumeItem`, `\resumeSubheading`, `\highlight`, `\resumeSubHeadingListStart/End`).
+- `artifacts/tailored/<Company>/` - one folder per application: `ArnabDey_SWE-L2_<Company>_<YYYY-MM-DD>.{tex,md,pdf}`, cover letters as `ArnabDey_CoverLetter_<Company>_<YYYY-MM-DD>.{tex,pdf}`, plus `analysis.md`, `job_description.md` and `meta.json` (with the LifeOS `job_id` when it came from the jobs picker).
+- `.claude/skills/tailor-resume/SKILL.md` - the tailoring procedure. LifeOS `scripts/skills/tailor.sh` runs it for each surfaced job and never commits; review and commit new folders by hand.
 
 The repository is expected to grow into a place for tailoring resumes/cover letters to specific job applications, tracking application status, and related career-search artifacts (see the resume/career skills available in this environment: `resume-tailor`, `resume-ats-optimizer`, `cover-letter-generator`, `job-description-analyzer`, `resume-bullet-writer`, `resume-quantifier`, `resume-version-manager`, `resume-formatter`, etc.). When a task matches one of these skills, use it rather than editing LaTeX by hand.
 
 ## Working with the LaTeX resume
 
-To compile `artifacts/ArnabDey_Resume.tex` to PDF:
+To compile the master to PDF:
 
 ```bash
-cd artifacts
-pdflatex ArnabDey_Resume.tex
+cd artifacts/master
+pdflatex ArnabDey_Resume_Master.tex
 ```
 
 Run `pdflatex` twice if cross-references or the table of contents look stale (not currently used in this file, but standard practice). Clean up LaTeX auxiliary files (`.aux`, `.log`, `.out`) after compiling if they aren't meant to be committed.

@@ -1,0 +1,187 @@
+%-------------------------
+% Resume - Arnab Dey - Software Engineer III, Full Stack, Google Cloud (Google)
+% ATS-optimised LaTeX Resume
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\definecolor{plakshateal}{HTML}{017A7B}
+
+\pagestyle{empty}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.8in}
+\addtolength{\textheight}{1.8in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-7pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% ATS parsability
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\highlight}[1]{\textbf{#1}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \textcolor{plakshateal}{\textbf{#1}}\hfill #2 \\
+    \textit{\small#3}\hfill \textit{\small#4}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%=========================================
+%   RESUME STARTS HERE
+%=========================================
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textcolor{plakshateal}{\textbf{\Huge \scshape Arnab Dey}} \\ \vspace{4pt}
+    \small
+    (+91)-7359764705 \quad $|$ \quad
+    \href{mailto:dey.arnab@proton.me}{\underline{dey.arnab@proton.me}} \quad $|$ \quad
+    \href{https://linkedin.com/in/dey-arnab}{\underline{linkedin.com/in/dey-arnab}}
+\end{center}
+
+%----------SUMMARY----------
+\section{Summary}
+\small{
+  Backend engineer in Java and Python with JavaScript front-end work. At Wayfair, shipped REST and GraphQL APIs and supplier workflows for 7,000+ suppliers, plus an import-export platform adopted by 6 teams. Built a JavaScript Chrome extension used by sales and a Next.js operator dashboard for a Python trading platform.
+}
+
+%----------EXPERIENCE----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    %--- Wayfair Full-Time ---
+    \resumeSubheading
+      {Software Engineer}{Jul 2025 -- Present}
+      {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
+      \resumeItemListStart
+        \resumeItem{
+          \highlight{Generic Import-Export Platform:} Led platformization of the bulk-update engine into a configuration-driven import-export platform, replacing \highlight{11 hardcoded parsers}; adopted by \highlight{6 teams} across \highlight{15+ workflows} with zero core rework, with end-to-end ownership of client-team onboarding and rollout.
+        }
+
+        \resumeItem{
+          \highlight{Modernized Merch Tools GA:} Led backend delivery for supplier bulk workflows across \highlight{10+} releases in an \highlight{11-month} program; reached \highlight{7,000+ suppliers} managing \highlight{82,000+ SKUs}, with \highlight{90\%} of initiated content-update workflows completed and data-read latency cut \highlight{4x}.
+        }
+
+        \resumeItem{
+          \highlight{Workflow Orchestration:} Engineered asynchronous upload processing with signed \highlight{GCS} URLs, \highlight{Pub/Sub}, and \highlight{SSE}; implemented atomic status transitions and typed \highlight{ack/nack} handling on a \highlight{Kubernetes fleet scaling from 8 to 16 pods}, contributing to an \highlight{under 1\%} GA error/failure rate.
+        }
+
+      \resumeItemListEnd
+
+    %--- Wayfair Internship ---
+    \resumeSubheading
+      {Software Engineer Intern}{Jan 2025 -- Jun 2025}
+      {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
+      \resumeItemListStart
+        \resumeItem{
+          \highlight{REST and GraphQL APIs:} Shipped \highlight{REST and GraphQL} endpoints for supplier catalog workflows and extracted reusable components, cutting duplicate code across services.
+        }
+
+        \resumeItem{
+          \highlight{Bulk Catalog Updates:} Designed and delivered a chunked, event-driven pipeline using \highlight{GCP Pub/Sub}, \highlight{Datastore}, and \highlight{GraphQL} mutations, replacing an approximately \highlight{2-week} ticket workflow with self-service updates in minutes for files of up to \highlight{10,000 rows}.
+        }
+
+        \resumeItem{
+          \highlight{Unified Exception Handling:} Consolidated exception handling across three interdependent services into a single pattern, eliminating inconsistent failure paths and speeding up debugging.
+        }
+
+      \resumeItemListEnd
+
+    %--- Amuse Labs ---
+    \resumeSubheading
+      {Software Engineer Intern}{May 2024 -- Aug 2024}
+      {Amuse Labs}{Bengaluru, India}
+      \resumeItemListStart
+        \resumeItem{
+          Developed a Chrome extension for the \highlight{PuzzleMe} platform that cut internal business team setup time from \highlight{5--8 minutes to under 10 seconds} (\highlight{90\%+} faster), giving sales a demo-ready tool for live client showcases.
+        }
+
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PERSONAL PROJECTS----------
+\section{Personal Projects}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Vantage $|$ Algorithmic Trading Bot}{Jun 2026 -- Present}
+      {Python, Postgres/Supabase, Docker, AWS}{Personal project}
+      \resumeItemListStart
+        \resumeItem{
+          Telegram-signal-driven trading bot for NSE equities via Zerodha Kite (Python, async Postgres, Docker) with a \highlight{Next.js} operator dashboard: pluggable broker layer (live, paper, simulated), trailing stop-loss strategies, forced flat-exit scheduler, and Telegram kill switch; deployed on \highlight{AWS EC2} with \highlight{SSM} releases and \highlight{Secrets Manager}.
+        }
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Meridian $|$ Market Intelligence}{Aug 2026 -- Present}
+      {Python, FastAPI, Postgres, LLM scoring, AWS}{Personal project}
+      \resumeItemListStart
+        \resumeItem{
+          Market-intelligence layer for US and India equities: screens broad index universes daily, scores conviction with a deterministic-plus-\highlight{LLM} pipeline, serves Excel exports via \highlight{FastAPI}, and feeds Vantage through an advisory handoff contract; ships to \highlight{EC2} via \highlight{SSM}.
+        }
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------TECHNICAL SKILLS----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \highlight{Languages:} Java, Python, JavaScript \\[2pt]
+      \highlight{Backend \& APIs:} Spring Boot, REST, GraphQL, FastAPI, Project Reactor (WebFlux), Webhooks \\[2pt]
+      \highlight{Front End:} JavaScript, Next.js, Chrome Extensions \\[2pt]
+      \highlight{Databases:} SQL (PostgreSQL), Firestore, Datastore, Supabase \\[2pt]
+      \highlight{Cloud \& Infrastructure:} GCP (Pub/Sub, Cloud Storage), AWS (EC2, SSM), Kubernetes, Docker, CI/CD, Git
+    }}
+ \end{itemize}
+
+%----------EDUCATION----------
+\section{Education}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Plaksha University}{Jul 2025}
+      {BTech in Computer Science \& Artificial Intelligence $|$ CGPA: 8.44/10}{Mohali, India}
+
+  \resumeSubHeadingListEnd
+
+\end{document}

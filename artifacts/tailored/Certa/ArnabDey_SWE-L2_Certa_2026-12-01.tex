@@ -1,0 +1,196 @@
+%-------------------------
+% Resume - Arnab Dey - tailored for Certa, SDE-2 Backend (job 148)
+% ATS-optimised LaTeX Resume
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\definecolor{plakshateal}{HTML}{017A7B}
+
+\pagestyle{empty}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.8in}
+\addtolength{\textheight}{1.8in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-7pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% ATS parsability
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\highlight}[1]{\textbf{#1}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \textcolor{plakshateal}{\textbf{#1}}\hfill #2 \\
+    \textit{\small#3}\hfill \textit{\small#4}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%=========================================
+%   RESUME STARTS HERE
+%=========================================
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textcolor{plakshateal}{\textbf{\Huge \scshape Arnab Dey}} \\ \vspace{4pt}
+    \small
+    Bengaluru, India \quad $|$ \quad
+    (+91)-7359764705 \quad $|$ \quad
+    \href{mailto:dey.arnab@proton.me}{\underline{dey.arnab@proton.me}} \quad $|$ \quad
+    \href{https://linkedin.com/in/dey-arnab}{\underline{linkedin.com/in/dey-arnab}}
+\end{center}
+
+%----------EXPERIENCE----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Engineer}{Jul 2025 -- Present}
+      {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
+      \resumeItemListStart
+
+        \resumeItem{
+          \highlight{Import-Export Platform:} Replaced per-team file pipelines with one config-driven upload/import/export platform (3 Spring Boot services, PostgreSQL, REST); \highlight{33 workflows}, 8 teams, 7,000+ suppliers; \highlight{29.4M items} over 114K imports at 98.1\% success, \highlight{99.9\%} uptime.
+        }
+
+        \resumeItem{
+          \highlight{Merch Tools Modernization:} Backend delivery across 10+ releases of an 11-month, \highlight{17-team} program (production ownership, incident fixes); 82,000+ SKUs, 90\% workflow completion, read latency cut \highlight{4x} (200ms to 50ms).
+        }
+
+        \resumeItem{
+          \highlight{Observability:} Built a decorator-based metrics framework across \highlight{4 services} (distributed tracing, structured metrics), Datadog dashboards and monitors, \highlight{100\%} prod trace sampling.
+        }
+
+        \resumeItem{
+          \highlight{Domain Bulk Workflows:} Shipped \highlight{20} bulk workflows on the platform (variant grouping, consolidations, part-level copy); 107K imports, \highlight{32.1M items}, 97.7\% success over 3,680 consolidation runs.
+        }
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineer Intern}{Jan 2025 -- Jun 2025}
+      {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
+      \resumeItemListStart
+
+        \resumeItem{
+          \highlight{Bulk Update Engine:} Replaced synchronous writes timing out on 21--27\% of submissions with an async chunked engine (Pub/Sub, Datastore); 1.19M batches, \highlight{5.4M chunks}, peak 142K chunks/day, \highlight{0} failed batches, \highlight{99.996\%} write success.
+        }
+
+        \resumeItem{
+          \highlight{Delivery Correctness:} Derived batch progress from persisted chunk state, not counters (idempotent aggregation), staying correct under \highlight{at-least-once} delivery and duplicate messages.
+        }
+
+        \resumeItem{
+          \highlight{Fault Isolation:} Row-level error handling and downloadable error reports (failure recovery); one bad row affects \highlight{0.01\%} of a 10K-row file; scaled processors \highlight{8 to 20 pods}.
+        }
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineer Intern}{May 2024 -- Aug 2024}
+      {Amuse Labs}{Bengaluru, India}
+      \resumeItemListStart
+
+        \resumeItem{
+          \highlight{PuzzleMe Extension:} Built a JavaScript Chrome extension for live sales demos; setup time cut from 5--8 min to under 10 s (\highlight{90\%+} faster).
+        }
+
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PERSONAL PROJECTS----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Vantage $|$ Algorithmic Trading Platform}{Jun 2026 -- Present}
+      {Python, Go, gRPC, Postgres, Docker, AWS}{Personal project}
+      \resumeItemListStart
+
+        \resumeItem{
+          \highlight{Multi-Tenant Trading:} 3 tenants, \highlight{579} trades in 36 days (AWS EC2, SSM, Secrets Manager); \highlight{8} preflight gates for paper-to-live, per-tenant kill switches, net P\&L reconciled to broker contract notes.
+        }
+
+        \resumeItem{
+          \highlight{Order Lifecycle Service:} Designed a single-writer Go service over gRPC (Unix socket); shipped in \highlight{3} slices with latency histograms, dead-man watchdog, Grafana dashboards.
+        }
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Meridian $|$ Market Intelligence}{Aug 2026 -- Present}
+      {Python, FastAPI, Postgres, LLM, AWS}{Personal project}
+      \resumeItemListStart
+
+        \resumeItem{
+          \highlight{Market Screener:} Screens \highlight{2,000+} US and India equities daily (Docker, EC2 via SSM with rollback); deterministic plus LLM (Ollama) conviction scoring, FastAPI exports, Telegram digests.
+        }
+
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------TECHNICAL SKILLS----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \highlight{Languages:} Python, Java, Go, SQL, JavaScript \\[2pt]
+      \highlight{Observability:} Datadog, Distributed Tracing, Grafana, Loki, Custom Metrics \\[2pt]
+      \highlight{Backend \& APIs:} Microservices, Spring Boot, WebFlux, FastAPI, REST, GraphQL, gRPC, Webhooks \\[2pt]
+      \highlight{Cloud \& Infrastructure:} AWS (EC2, SSM), GCP (Pub/Sub, GCS, Workflows), Kubernetes, Docker, Terraform \\[2pt]
+      \highlight{Data \& Storage:} PostgreSQL, Cloud SQL, Datastore, Firestore, BigQuery, Supabase, Liquibase \\[2pt]
+      \highlight{Engineering:} CI/CD, Event-Driven Architecture, Distributed Systems, Async Processing, SSE, Git, Linux \\[2pt]
+      \highlight{AI Tools:} Cursor (ideation, RFCs), Claude (docs), Devin (bug-hunting, PagerDuty automation)
+    }}
+ \end{itemize}
+
+%----------EDUCATION----------
+\section{Education}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Plaksha University}{Jul 2025}
+      {BTech in Computer Science \& Artificial Intelligence $|$ CGPA: 8.44/10}{Mohali, India}
+
+  \resumeSubHeadingListEnd
+
+\end{document}

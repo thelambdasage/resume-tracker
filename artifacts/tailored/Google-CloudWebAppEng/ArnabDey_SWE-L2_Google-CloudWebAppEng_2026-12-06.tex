@@ -72,66 +72,65 @@
 \begin{center}
     \textcolor{plakshateal}{\textbf{\Huge \scshape Arnab Dey}} \\ \vspace{4pt}
     \small
+    Bengaluru, India \quad $|$ \quad
     (+91)-7359764705 \quad $|$ \quad
     \href{mailto:dey.arnab@proton.me}{\underline{dey.arnab@proton.me}} \quad $|$ \quad
     \href{https://linkedin.com/in/dey-arnab}{\underline{linkedin.com/in/dey-arnab}}
 \end{center}
 
-%----------SUMMARY----------
-\section{Summary}
-\small{
-  Backend engineer building event-driven services on GCP and Kubernetes with SQL and NoSQL stores. At Wayfair, led backend delivery for supplier workflows used by 7,000+ suppliers (82,000+ SKUs) and an import-export platform adopted by 6 teams. Also built and deployed a Python trading platform with a Next.js dashboard on AWS.
-}
-
 %----------EXPERIENCE----------
-\section{Professional Experience}
+\section{Experience}
   \resumeSubHeadingListStart
 
-    %--- Wayfair Full-Time ---
     \resumeSubheading
       {Software Engineer}{Jul 2025 -- Present}
       {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
       \resumeItemListStart
+
         \resumeItem{
-          \highlight{Workflow Orchestration:} Engineered asynchronous upload processing with signed \highlight{GCS} URLs, \highlight{Pub/Sub}, and \highlight{SSE}; implemented atomic status transitions and typed \highlight{ack/nack} handling on a \highlight{Kubernetes fleet scaling from 8 to 16 pods}, contributing to an \highlight{under 1\%} GA error/failure rate.
+          \highlight{Import-Export Platform:} Replaced per-team file pipelines with one config-driven upload/import/export platform (3 microservices on GCP, JWT auth, REST); \highlight{33 workflows}, 8 teams, 7,000+ suppliers; \highlight{29.4M items} over 114K imports at 98.1\% success, \highlight{99.9\%} uptime.
         }
 
         \resumeItem{
-          \highlight{Generic Import-Export Platform:} Led platformization of the bulk-update engine into a configuration-driven import-export platform, replacing \highlight{11 hardcoded parsers}; adopted by \highlight{6 teams} across \highlight{15+ workflows} with zero core rework, with end-to-end ownership of client-team onboarding and rollout.
+          \highlight{Materials \& Samples:} Built the GraphQL catalog write layer (Partner Home web UI, API contracts), moving \highlight{75--90\%} of supplier tickets to self-service; 4.4K bulk associations in 2 months, 25.5K items at 97.5\% success, backing a \highlight{\$106M} 5-year revenue case.
         }
 
         \resumeItem{
-          \highlight{Modernized Merch Tools GA:} Led backend delivery for supplier bulk workflows across \highlight{10+} releases in an \highlight{11-month} program; reached \highlight{7,000+ suppliers} managing \highlight{82,000+ SKUs}, with \highlight{90\%} of initiated content-update workflows completed and data-read latency cut \highlight{4x}.
+          \highlight{Merch Tools Modernization:} Backend delivery across 10+ releases of an 11-month, \highlight{17-team} program (performance, reliability); 82,000+ SKUs, 90\% workflow completion, read latency cut \highlight{4x} (200ms to 50ms).
+        }
+
+        \resumeItem{
+          \highlight{Domain Bulk Workflows:} Shipped \highlight{20} bulk workflows on the platform (variant grouping, consolidations, part-level copy); 107K imports, \highlight{32.1M items}, 97.7\% success over 3,680 consolidation runs.
         }
 
       \resumeItemListEnd
 
-    %--- Wayfair Internship ---
     \resumeSubheading
       {Software Engineer Intern}{Jan 2025 -- Jun 2025}
       {Wayfair $|$ Merch Tools, Catalog Experience}{Bengaluru, India}
       \resumeItemListStart
+
         \resumeItem{
-          \highlight{Bulk Catalog Updates:} Designed and delivered a chunked, event-driven pipeline using \highlight{GCP Pub/Sub}, \highlight{Datastore}, and \highlight{GraphQL} mutations, replacing an approximately \highlight{2-week} ticket workflow with self-service updates in minutes for files of up to \highlight{10,000 rows}.
+          \highlight{Bulk Update Engine:} Replaced synchronous writes timing out on 21--27\% of submissions with an async chunked engine (Pub/Sub, Datastore NoSQL, GraphQL); 1.19M batches, \highlight{5.4M chunks}, peak 142K chunks/day, \highlight{0} failed batches, \highlight{99.996\%} write success.
         }
 
         \resumeItem{
-          \highlight{REST and GraphQL APIs:} Shipped \highlight{REST and GraphQL} endpoints for supplier catalog workflows and extracted reusable components, cutting duplicate code across services.
+          \highlight{Fault Isolation:} Row-level error handling and downloadable error reports (Kubernetes autoscaling); one bad row affects \highlight{0.01\%} of a 10K-row file; scaled processors \highlight{8 to 20 pods}.
         }
 
         \resumeItem{
-          \highlight{Distributed Cron:} Built a \highlight{Kubernetes}-based distributed cron job, eliminating recurring record-processing failures across a multi-pod deployment by replacing Spring's native single-node scheduler with fault-tolerant distributed execution.
+          \highlight{Delivery Correctness:} Derived batch progress from persisted chunk state, not counters (idempotent aggregation), staying correct under \highlight{at-least-once} delivery and duplicate messages.
         }
 
       \resumeItemListEnd
 
-    %--- Amuse Labs ---
     \resumeSubheading
       {Software Engineer Intern}{May 2024 -- Aug 2024}
       {Amuse Labs}{Bengaluru, India}
       \resumeItemListStart
+
         \resumeItem{
-          Developed a Chrome extension for the \highlight{PuzzleMe} platform that cut internal business team setup time from \highlight{5--8 minutes to under 10 seconds} (\highlight{90\%+} faster), giving sales a demo-ready tool for live client showcases.
+          \highlight{PuzzleMe Extension:} Built a JavaScript Chrome extension for live sales demos; setup time cut from 5--8 min to under 10 s (\highlight{90\%+} faster).
         }
 
       \resumeItemListEnd
@@ -139,25 +138,33 @@
   \resumeSubHeadingListEnd
 
 %----------PERSONAL PROJECTS----------
-\section{Personal Projects}
+\section{Projects}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Vantage $|$ Algorithmic Trading Bot}{Jun 2026 -- Present}
-      {Python, Postgres/Supabase, Docker, AWS}{Personal project}
+      {Vantage $|$ Algorithmic Trading Platform}{Jun 2026 -- Present}
+      {Python, Go, gRPC, Postgres, Docker, AWS}{Personal project}
       \resumeItemListStart
+
         \resumeItem{
-          Telegram-signal-driven trading bot for NSE equities via Zerodha Kite (Python, async Postgres, Docker) with a \highlight{Next.js} operator dashboard: pluggable broker layer (live, paper, simulated), trailing stop-loss strategies, forced flat-exit scheduler, and Telegram kill switch; deployed on \highlight{AWS EC2} with \highlight{SSM} releases and \highlight{Secrets Manager}.
+          \highlight{Multi-Tenant Trading:} 3 tenants, \highlight{579} trades in 36 days (Next.js operator dashboard); \highlight{8} preflight gates for paper-to-live, per-tenant kill switches, net P\&L reconciled to broker contract notes.
         }
+
+        \resumeItem{
+          \highlight{Signal Pipeline:} \highlight{5.3K} signals in 53 days from 2 Telegram channels (Python parsers); consensus scoring accepts \highlight{31.8\%}, every rejection logged across 11 reasons.
+        }
+
       \resumeItemListEnd
 
     \resumeSubheading
       {Meridian $|$ Market Intelligence}{Aug 2026 -- Present}
-      {Python, FastAPI, Postgres, LLM scoring, AWS}{Personal project}
+      {Python, FastAPI, Postgres, LLM, AWS}{Personal project}
       \resumeItemListStart
+
         \resumeItem{
-          Market-intelligence layer for US and India equities: screens broad index universes daily, scores conviction with a deterministic-plus-\highlight{LLM} pipeline, serves Excel exports via \highlight{FastAPI}, and feeds Vantage through an advisory handoff contract; ships to \highlight{EC2} via \highlight{SSM}.
+          \highlight{Market Screener:} Screens \highlight{2,000+} US and India equities daily (batched LLM inference); deterministic plus LLM (Ollama) conviction scoring, FastAPI exports, Telegram digests.
         }
+
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -166,11 +173,14 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-      \highlight{Languages:} Java, Python, JavaScript \\[2pt]
-      \highlight{Backend \& APIs:} Spring Boot, REST, GraphQL, Microservices, FastAPI, Resilience4j, Webhooks \\[2pt]
-      \highlight{Databases:} SQL (PostgreSQL), NoSQL (Firestore, Datastore), Supabase, pgvector \\[2pt]
-      \highlight{Cloud \& Infrastructure:} GCP (Pub/Sub, Cloud Storage, Datastore), Kubernetes, Docker, Terraform, AWS (EC2, SSM, Secrets Manager), CI/CD \\[2pt]
-      \highlight{AI Tools:} Cursor (ideation, RFC creation), Claude (technical documentation), Devin Cloud (bug-hunting and PagerDuty first-responder automations)
+      \highlight{Languages:} Java, Python, SQL, JavaScript, Go \\[2pt]
+      \highlight{Data \& Storage:} PostgreSQL, Cloud SQL, Datastore, Firestore, BigQuery, Supabase, Liquibase \\[2pt]
+      \highlight{Cloud \& Infrastructure:} GCP (Pub/Sub, GCS, Workflows), Kubernetes, AWS (EC2, SSM), Docker, Terraform \\[2pt]
+      \highlight{Backend \& APIs:} Microservices, Spring Boot, WebFlux, FastAPI, REST, GraphQL, gRPC, Webhooks \\[2pt]
+      \highlight{Frontend:} JavaScript, Next.js, Chrome Extensions \\[2pt]
+      \highlight{Observability:} Datadog, Grafana, Loki, Distributed Tracing, Custom Metrics \\[2pt]
+      \highlight{Engineering:} Event-Driven Architecture, Distributed Systems, Async Processing, SSE, CI/CD, Git, Linux \\[2pt]
+      \highlight{AI Tools:} Cursor (ideation, RFCs), Claude (docs), Devin (bug-hunting, PagerDuty automation)
     }}
  \end{itemize}
 

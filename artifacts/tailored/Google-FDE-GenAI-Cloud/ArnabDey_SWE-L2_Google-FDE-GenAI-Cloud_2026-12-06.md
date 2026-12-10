@@ -2,50 +2,50 @@
 
 (+91)-7359764705 | dey.arnab@proton.me | linkedin.com/in/dey-arnab
 
-## Summary
-
-Python, Java and SQL engineer building ingestion pipelines and data-heavy services on GCP and PostgreSQL. At Wayfair, built a configuration-driven import-export platform adopted by 6 teams and chunked pipelines that load files of up to 10,000 rows, and cut data-read latency 4x across a program serving 7,000+ suppliers.
-
 ## Experience
 
 ### Software Engineer - Wayfair | Merch Tools, Catalog Experience
-Bengaluru, India | Jul 2025 -- Present
+Bengaluru, India | Jul 2025 - Present
 
-- **Generic Import-Export Platform:** Led platformization of the bulk-update engine into a configuration-driven import-export platform, replacing **11 hardcoded parsers**; adopted by **6 teams** across **15+ workflows** with zero core rework, with end-to-end ownership of client-team onboarding and rollout.
-- **Workflow Orchestration:** Engineered asynchronous upload processing with signed **GCS** URLs, **Pub/Sub**, and **SSE**; implemented atomic status transitions and typed **ack/nack** handling on a **Kubernetes fleet scaling from 8 to 16 pods**, contributing to an **under 1%** GA error/failure rate.
-- **Modernized Merch Tools GA:** Led backend delivery for supplier bulk workflows across **10+** releases in an **11-month** program; reached **7,000+ suppliers** managing **82,000+ SKUs**, with **90%** of initiated content-update workflows completed and data-read latency cut **4x**.
+- **Import-Export Platform:** Replaced per-team file pipelines with one config-driven upload/import/export platform (3 services); 33 workflows, 8 teams, 7,000+ suppliers; 29.4M items over 114K imports at 98.1% success, 99.9% uptime.
+- **Domain Bulk Workflows:** Shipped 20 bulk workflows on the platform (consolidations, variant grouping, data validation at scale); 107K imports, 32.1M items, 97.7% success over 3,680 consolidation runs.
+- **Materials & Samples:** Built the GraphQL catalog write layer (materials, samples), moving 75-90% of supplier tickets to self-service; 4.4K bulk associations in 2 months, 25.5K items at 97.5% success, backing a $106M 5-year revenue case.
+- **Observability:** Built a decorator-based metrics framework across 4 services (reactive-aware for WebFlux), Datadog dashboards and monitors, 100% prod trace sampling.
 
 ### Software Engineer Intern - Wayfair | Merch Tools, Catalog Experience
-Bengaluru, India | Jan 2025 -- Jun 2025
+Bengaluru, India | Jan 2025 - Jun 2025
 
-- **Bulk Catalog Updates:** Designed and delivered a chunked, event-driven pipeline using **GCP Pub/Sub**, **Datastore**, and **GraphQL** mutations, replacing an approximately **2-week** ticket workflow with self-service updates in minutes for files of up to **10,000 rows**.
-- **Fault Isolation and Scale:** Implemented row-level error handling and downloadable error reporting so one failed row affects **0.01%** of a 10,000-row file rather than failing the entire batch; processor capacity scaled from **8 to 20 pods**.
-- **Correctness Under Delivery Failure:** Designed persisted chunk-state aggregation that derives batch progress rather than incrementing counters, keeping orchestration correct under **at-least-once** delivery and duplicate result messages.
+- **Bulk Update Engine:** Replaced synchronous writes timing out on 21-27% of submissions with an async chunked engine (Pub/Sub, Datastore); 1.19M batches, 5.4M chunks, peak 142K chunks/day, 0 failed batches, 99.996% write success.
+- **Fault Isolation:** Row-level error handling and downloadable error reports (failure recovery); one bad row affects 0.01% of a 10K-row file; scaled processors 8 to 20 pods.
+- **Delivery Correctness:** Derived batch progress from persisted chunk state, not counters (idempotent aggregation), staying correct under at-least-once delivery and duplicate messages.
 
 ### Software Engineer Intern - Amuse Labs
-Bengaluru, India | May 2024 -- Aug 2024
+Bengaluru, India | May 2024 - Aug 2024
 
-- Developed a Chrome extension for the **PuzzleMe** platform that cut internal business team setup time from **5--8 minutes to under 10 seconds** (**90%+** faster), giving sales a demo-ready tool for live client showcases.
+- **PuzzleMe Extension:** Built a JavaScript Chrome extension for live sales demos; setup time cut from 5-8 min to under 10 s (90%+ faster).
 
-## Personal Projects
+## Projects
 
 ### Meridian | Market Intelligence
-Python, FastAPI, Postgres, LLM scoring, AWS | Aug 2026 -- Present
+Python, FastAPI, Postgres, LLM, AWS | Aug 2026 - Present
 
-- Market-intelligence layer for US and India equities: screens broad index universes daily, scores conviction with a deterministic-plus-**LLM** pipeline, serves Excel exports via **FastAPI**, and feeds Vantage through an advisory handoff contract; ships to **EC2** via **SSM**.
+- **Market Screener:** Screens 2,000+ US and India equities daily (batched LLM inference); deterministic plus LLM (Ollama) conviction scoring, FastAPI exports, Telegram digests.
 
-### Vantage | Algorithmic Trading Bot
-Python, Postgres/Supabase, Docker, AWS | Jun 2026 -- Present
+### Vantage | Algorithmic Trading Platform
+Python, Go, gRPC, Postgres, Docker, AWS | Jun 2026 - Present
 
-- Telegram-signal-driven trading bot for NSE equities via Zerodha Kite (Python, async Postgres, Docker): pluggable broker layer (live, paper, simulated), trailing stop-loss strategies, forced flat-exit scheduler, Telegram kill switch, and durable audit trail and restart state in **Postgres**; deployed on **AWS EC2** with **SSM** releases and **Secrets Manager**.
+- **Signal Pipeline:** 5.3K signals in 53 days from 2 Telegram channels (NLP-style parsing into canonical tiers); consensus scoring accepts 31.8%, every rejection logged across 11 reasons.
+- **Risk & Exit Engine:** Replayed 59 trades on 1-min candles to set a 1.5% loss cap and profit lock (data-backed); profit lock is the top exit (+Rs 1.86L, 133 trades); broker stop made sole loss-exit owner.
 
 ## Technical Skills
 
-- **Languages:** Python, Java, JavaScript
-- **Data & Storage:** SQL (PostgreSQL), pgvector, Firestore, Datastore, Supabase
-- **Cloud & Infrastructure:** GCP (Pub/Sub, Cloud Storage, Datastore), AWS (EC2, SSM, Secrets Manager), Kubernetes, Docker, Terraform
-- **Backend & APIs:** FastAPI, Spring Boot, REST, GraphQL, Event-Driven Architecture
-- **AI Tools:** Cursor (ideation, RFC creation), Claude (technical documentation), Devin Cloud (bug-hunting and PagerDuty first-responder automations)
+- **Languages:** Python, SQL, Java, Go, JavaScript
+- **Data & Storage:** PostgreSQL, Cloud SQL, BigQuery, Datastore, Firestore, Supabase, Liquibase
+- **Cloud & Infrastructure:** GCP (Pub/Sub, GCS, Workflows), AWS (EC2, SSM), Kubernetes, Docker, Terraform
+- **Backend & APIs:** Spring Boot, WebFlux, FastAPI, REST, GraphQL, gRPC, Webhooks, Microservices
+- **Observability:** Datadog, Grafana, Loki, Distributed Tracing, Custom Metrics
+- **Engineering:** Event-Driven Architecture, Distributed Systems, Async Processing, SSE, CI/CD, Git, Linux
+- **AI Tools:** Cursor (ideation, RFCs), Claude (docs), Devin (bug-hunting, PagerDuty automation)
 
 ## Education
 

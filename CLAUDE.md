@@ -8,7 +8,7 @@ This is a personal resume-tracking workspace for Arnab Dey, not a software proje
 It is the single source of truth for Arnab's resumes; `~/Documents/Personal/industry/SDE Roles/` is a read-only archive.
 
 - `artifacts/master/ArnabDey_Resume_Master.md` - the fact library: every true bullet, metric and skill. Longer than one page on purpose. Edit facts here first.
-- `artifacts/master/ArnabDey_Resume_Master.tex` / `.pdf` - the one-page general resume built from the library, using a "Jake's Resume" style template (`\resumeItem`, `\resumeSubheading`, `\highlight`, `\resumeSubHeadingListStart/End`).
+- `artifacts/master/ArnabDey_Resume_Master.tex` / `.pdf` - the comprehensive master resume built from the library (may exceed one page), using a "Jake's Resume" style template (`\resumeItem`, `\resumeSubheading`, `\highlight`, `\resumeSubHeadingListStart/End`).
 - `artifacts/tailored/<Company>/` - one folder per application: `ArnabDey_SWE-L2_<Company>_<YYYY-MM-DD>.{tex,md,pdf}`, cover letters as `ArnabDey_CoverLetter_<Company>_<YYYY-MM-DD>.{tex,pdf}`, plus `analysis.md`, `job_description.md` and `meta.json` (with the LifeOS `job_id` when it came from the jobs picker).
 - `.claude/skills/tailor-resume/SKILL.md` - the tailoring procedure. LifeOS `scripts/skills/tailor.sh` runs it for each surfaced job and never commits; review and commit new folders by hand.
 
@@ -33,5 +33,6 @@ Notes specific to this file's structure:
 
 ## Conventions
 
-- Keep the resume to one page; this template's margins/spacing (`\addtolength{...}`, `\vspace{-Npt}` tweaks) are tuned for that constraint. Adding content usually requires trimming elsewhere rather than letting it overflow to a second page.
+- The master may run past one page and keeps its Summary; every tailored resume must fit one page and never has a Summary section.
+- Tailored resumes: this template's margins/spacing (`\addtolength{...}`, `\vspace{-Npt}` tweaks) are tuned for that constraint. Adding content usually requires trimming elsewhere rather than letting it overflow to a second page.
 - Bullets favor quantified, outcome-oriented phrasing (scale, percentages, team size, adoption numbers) over duty descriptions - match this voice when editing or adding experience bullets.
